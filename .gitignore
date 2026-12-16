@@ -1,0 +1,44 @@
+# ========== 环境变量与密钥 ==========
+.env
+.env.local
+.env.*.local
+
+# ========== Python 虚拟环境 ==========
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# ========== IDE / 编辑器 ==========
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ========== 项目私有数据 ==========
+# 转人工状态（会话状态）
+server/pending_human.json
+# 未命中回流日志（运营内部用）
+server/miss_queries.jsonl
+# 向量缓存（可重建）
+server/vectors_cache.json
+
+# ========== 系统临时文件 ==========
+*.log
+*.tmp
+*.bak
+
+# ========== 敏感 IDE 配置 ==========
+.claude/
+.trae/
+
+# ========== 内部笔记 / AI 辅助文档 ==========
+project_description.md
+server/*.md
+

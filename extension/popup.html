@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>抖音自动回复助手</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e88e5;
+      --primary-light: #e3f2fd;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #f59e0b;
+      --warning-bg: #fef3c7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #1e88e5, #1565c0);
+      color: white;
+    }
+
+    .header h1 { font-size: 16px; font-weight: 600; }
+
+    .header-subtitle { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+    .content { padding: 14px 16px; }
+
+    /* 引擎状态条 */
+    .engine-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .engine-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      background: #f1f5f9;
+      color: #94a3b8;
+      border: 1px solid #e2e8f0;
+    }
+
+    .engine-badge.active {
+      background: #dcfce7;
+      color: #16a34a;
+      border-color: #86efac;
+    }
+
+    .engine-badge.warn {
+      background: #fef3c7;
+      color: #d97706;
+      border-color: #fcd34d;
+    }
+
+    /* 开关 */
+    .toggle-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-label { display: flex; flex-direction: column; }
+
+    .toggle-label span:first-child { font-weight: 600; font-size: 15px; }
+
+    .toggle-label span:last-child {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .toggle-switch { position: relative; width: 48px; height: 26px; cursor: pointer; }
+
+    .toggle-switch input { display: none; }
+
+    .toggle-slider {
+      position: absolute; inset: 0;
+      background: #cbd5e1;
+      border-radius: 26px;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-slider::after {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      background: white;
+      border-radius: 50%;
+      top: 3px; left: 3px;
+      transition: all 0.3s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .toggle-switch input:checked + .toggle-slider { background: var(--success); }
+
+    .toggle-switch input:checked + .toggle-slider::after { transform: translateX(22px); }
+
+    /* 状态卡片 */
+    .status-card {
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .status-card.connected { background: var(--success-bg); color: #15803d; }
+    .status-card.disconnected { background: var(--danger-bg); color: #dc2626; }
+    .status-card.waiting { background: var(--warning-bg); color: #d97706; }
+
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .status-dot.green { background: var(--success); }
+    .status-dot.red { background: var(--danger); }
+    .status-dot.yellow { background: var(--warning); }
+
+    /* 按钮 */
+    .btn-group { display: flex; gap: 8px; margin: 12px 0; }
+
+    .btn {
+      flex: 1;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: #1565c0; }
+
+    .btn-secondary { background: #f1f5f9; color: var(--text); }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    /* 消息预览 */
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 12px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .message-list {
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .message-item {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .message-item:last-child { border-bottom: none; }
+
+    .message-item .badge {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 10px;
+      margin-right: 5px;
+      font-weight: 600;
+    }
+
+    .badge.incoming { background: #dbeafe; color: #1d4ed8; }
+    .badge.outgoing { background: #f1f5f9; color: #64748b; }
+
+    .empty-state {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .config-section {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .config-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .user-indicator {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 6px 0;
+    }
+
+    .footer {
+      padding: 8px 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>🤖 抖音自动回复助手</h1>
+      <div class="header-subtitle">LLM + BM25 + 对话历史</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- 引擎状态 -->
+    <div class="engine-bar" id="engineInfo">
+      <span class="engine-badge warn">⏳ 检测中...</span>
+    </div>
+
+    <!-- 开关 -->
+    <div class="toggle-section">
+      <div class="toggle-label">
+        <span>自动回复</span>
+        <span id="toggleDesc">点击开启后自动回复新消息</span>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="autoToggle">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- 服务器状态 -->
+    <div class="status-card waiting" id="serverStatus">
+      <span class="status-dot yellow"></span>
+      <span id="statusText">正在连接本地服务器...</span>
+    </div>
+
+    <!-- 当前用户 -->
+    <div class="user-indicator" id="userInfo">👤 未检测</div>
+
+    <!-- 操作按钮 -->
+    <div class="btn-group">
+      <button class="btn btn-primary" id="replyNowBtn">⚡ 立即回复</button>
+      <button class="btn btn-secondary" id="refreshBtn">🔄 刷新</button>
+    </div>
+
+    <!-- 待人工处理 -->
+    <div class="section-title" id="pendingTitle" style="display:none">🙋 待人工处理</div>
+    <div class="message-list" id="pendingList" style="display:none"></div>
+
+    <!-- 最近消息 -->
+    <div class="section-title">📨 最近消息</div>
+    <div class="message-list" id="messageList">
+      <div class="empty-state">加载中...</div>
+    </div>
+
+    <!-- 配置信息 -->
+    <div class="config-section">
+      <div class="config-row">
+        <span>🔗 服务器</span>
+        <span><code style="font-size:11px">http://localhost:8000</code></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    运行 python server.py 启动 | README.md 查看完整文档
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

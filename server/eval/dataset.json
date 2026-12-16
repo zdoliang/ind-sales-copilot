@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "name": "抖音自动回复知识库检索评测集",
+    "version": "1.0",
+    "created": "2026-12-12",
+    "case_count": 50,
+    "gold_convention": "gold 内填 knowledge_base.json 中 question 字段的原文（可多解，任一命中即算对）；expect_match=false 表示知识库本不该匹配，系统若直接返回 KB 答案即算误答",
+    "categories": {
+      "price": 10, "logistics": 8, "aftersale": 7, "purchase": 6,
+      "greeting": 4, "contact": 4, "multi_turn": 6, "negative": 5
+    }
+  },
+  "cases": [
+    {"id": "A01", "category": "price", "query": "什么价", "gold": ["多少钱", "价格多少"]},
+    {"id": "A02", "category": "price", "query": "这个卖多少呀", "gold": ["多少钱", "价格多少", "怎么卖"]},
+    {"id": "A03", "category": "price", "query": "大概费用是多少", "gold": ["多少钱", "价格多少"]},
+    {"id": "A04", "category": "price", "query": "能优惠点不", "gold": ["能不能便宜", "有优惠吗", "打折吗"]},
+    {"id": "A05", "category": "price", "query": "最近有活动没", "gold": ["有优惠吗", "打折吗", "能不能便宜"]},
+    {"id": "A06", "category": "price", "query": "这也太贵了吧", "gold": ["贵不贵", "能不能便宜"]},
+    {"id": "A07", "category": "price", "query": "报个价呗", "gold": ["多少钱", "价格多少"]},
+    {"id": "A08", "category": "price", "query": "便宜点我就下单", "gold": ["能不能便宜", "有优惠吗"]},
+    {"id": "A09", "category": "price", "query": "寄过来要运费不", "gold": ["包邮吗"]},
+    {"id": "A10", "category": "price", "query": "邮费怎么算的", "gold": ["包邮吗"]},
+
+    {"id": "B01", "category": "logistics", "query": "下单几天能收到", "gold": ["几天到"]},
+    {"id": "B02", "category": "logistics", "query": "多久给我发", "gold": ["什么时候发货"]},
+    {"id": "B03", "category": "logistics", "query": "拍了多久寄出", "gold": ["什么时候发货"]},
+    {"id": "B04", "category": "logistics", "query": "用的什么物流公司", "gold": ["快递"]},
+    {"id": "B05", "category": "logistics", "query": "发哪家快递呀", "gold": ["快递"]},
+    {"id": "B06", "category": "logistics", "query": "我的东西寄出去了没", "gold": ["发货了吗"]},
+    {"id": "B07", "category": "logistics", "query": "还有没有货呀", "gold": ["有货吗", "还有吗"]},
+    {"id": "B08", "category": "logistics", "query": "这个还有存货么", "gold": ["有货吗", "还有吗"]},
+
+    {"id": "C01", "category": "aftersale", "query": "买错了能换不", "gold": ["退货", "能退吗"]},
+    {"id": "C02", "category": "aftersale", "query": "不合适可以退么", "gold": ["能退吗", "退货"]},
+    {"id": "C03", "category": "aftersale", "query": "用几天坏了找谁", "gold": ["售后", "退货"]},
+    {"id": "C04", "category": "aftersale", "query": "东西质量靠谱不", "gold": ["质量怎么样"]},
+    {"id": "C05", "category": "aftersale", "query": "会不会用两天就坏", "gold": ["质量怎么样", "售后"]},
+    {"id": "C06", "category": "aftersale", "query": "出了问题管不管", "gold": ["售后"]},
+    {"id": "C07", "category": "aftersale", "query": "退货运费谁掏", "gold": ["退货", "能退吗"]},
+
+    {"id": "D01", "category": "purchase", "query": "我想买在哪里拍", "gold": ["怎么买", "怎么下单"]},
+    {"id": "D02", "category": "purchase", "query": "购买流程是啥", "gold": ["怎么买", "怎么下单"]},
+    {"id": "D03", "category": "purchase", "query": "把商品地址推给我", "gold": ["链接发我", "发链接", "购买链接"]},
+    {"id": "D04", "category": "purchase", "query": "给个下单入口", "gold": ["怎么买", "购买链接", "链接发我"]},
+    {"id": "D05", "category": "purchase", "query": "我不会弄你教教我", "gold": ["怎么下单", "教程"]},
+    {"id": "D06", "category": "purchase", "query": "有没有使用说明", "gold": ["教程"]},
+
+    {"id": "E01", "category": "greeting", "query": "哈喽你好呀", "gold": ["哈喽", "你好"]},
+    {"id": "E02", "category": "greeting", "query": "有人在不", "gold": ["有人吗", "在吗"]},
+    {"id": "E03", "category": "greeting", "query": "早上好啊老板", "gold": ["早上好"]},
+    {"id": "E04", "category": "greeting", "query": "感谢啦", "gold": ["谢谢"]},
+
+    {"id": "F01", "category": "contact", "query": "想跟你谈点生意", "gold": ["合作", "怎么合作"]},
+    {"id": "F02", "category": "contact", "query": "怎么跟你取得联系", "gold": ["联系方式"]},
+    {"id": "F03", "category": "contact", "query": "你人在哪里呢", "gold": ["地址"]},
+    {"id": "F04", "category": "contact", "query": "可以一起带货吗", "gold": ["合作", "怎么合作"]},
+
+    {"id": "G01", "category": "multi_turn", "query": "能不能再少点", "history": [["user", "这个多少钱"], ["assistant", "价格方面非常划算，私信我给您发详细报价单！"]], "gold": ["能不能便宜", "有优惠吗", "打折吗"]},
+    {"id": "G02", "category": "multi_turn", "query": "那个几天能到", "history": [["user", "怎么买"], ["assistant", "点击主页下方小黄车就能直接下单，或者私信我帮您操作。"]], "gold": ["几天到"]},
+    {"id": "G03", "category": "multi_turn", "query": "那我买错了呢", "history": [["user", "有货吗"], ["assistant", "有的，库存充足，热门款式码数都齐全。"]], "gold": ["能退吗", "退货"]},
+    {"id": "G04", "category": "multi_turn", "query": "发什么呀", "history": [["user", "什么时候发货"], ["assistant", "下单后48小时内发出，发出后第一时间通知您。"]], "gold": ["快递"]},
+    {"id": "G05", "category": "multi_turn", "query": "还能便宜不", "history": [["user", "多少钱"], ["assistant", "价格方面非常划算，私信我给您发详细报价单！"], ["user", "感觉有点贵"], ["assistant", "一点都不贵！品质对得起价格，而且经常有优惠。"]], "gold": ["能不能便宜", "有优惠吗"]},
+    {"id": "G06", "category": "multi_turn", "query": "链接呢", "history": [["user", "怎么买"], ["assistant", "点击主页下方小黄车就能直接下单，或者私信我帮您操作。"]], "gold": ["链接发我", "发链接", "购买链接"]},
+
+    {"id": "H01", "category": "negative", "query": "我刚拍了张照片发你看看", "gold": [], "expect_match": false, "note": "图片消息，KB 无对应，不应直答"},
+    {"id": "H02", "category": "negative", "query": "我发的是语音你能听懂吗", "gold": [], "expect_match": false, "note": "语音消息，KB 无对应"},
+    {"id": "H03", "category": "negative", "query": "北京今天下雨了吗", "gold": [], "expect_match": false, "note": "天气，应走 Tavily 而非 KB 直答"},
+    {"id": "H04", "category": "negative", "query": "最近有什么大新闻", "gold": [], "expect_match": false, "note": "新闻，应走 Tavily 而非 KB 直答"},
+    {"id": "H05", "category": "negative", "query": "你是机器人吧", "gold": [], "expect_match": false, "note": "身份试探，KB 无对应"}
+  ]
+}
